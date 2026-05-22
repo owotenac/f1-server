@@ -19,6 +19,10 @@ def storeRaces(year: int):
         }
         response = asyncio.run(fetch.api_call('https://api.openf1.org/v1/meetings', params=params))
 
+        if (response.get("status_code") != 200):
+            raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to get team data: {str(response.get('error'))}")
+        
+        response = response["data"]
         for race in response:
             #hack 2026 2 GP are still in openF1 but will not take place
             if (race['meeting_key'] == 1282 or race['meeting_key'] == 1283):
@@ -58,6 +62,10 @@ def storeSessions(meeting_key: int):
         }
         response = asyncio.run(fetch.api_call('https://api.openf1.org/v1/sessions', params=params))
 
+        if (response.get("status_code") != 200):
+            raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to get team data: {str(response.get('error'))}")
+        
+        response = response["data"]
         raceSessions = {}
         for session in response:
             session['status'] = 'pending'
@@ -77,11 +85,17 @@ async def storeSessionsResults(meeting_key: int, session_key: int):
         session_result = {}
 
         response = await fetch.api_call('https://api.openf1.org/v1/session_result', params=params)
-        if len(response) == 0:
-            #no results yet 
-            return None
+
+        if (response.get("status_code") != 200):
+            raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to get session results: {str(response.get('error'))}")
+        
+        response = response["data"]
         #then we retrieve the driver info
         drivers = await fetch.api_call('https://api.openf1.org/v1/drivers', params=params)
+        if (drivers.get("status_code") != 200):
+            raise HTTPException(status_code=drivers.get("status_code"), detail=f"Failed to get session results drivers: {str(drivers.get('error'))}")
+        
+        drivers = drivers["data"]
         #create a map of driver id to driver info
         driver_map = {driver['driver_number']: driver for driver in drivers}
         #enrich the response with driver info     

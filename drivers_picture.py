@@ -258,9 +258,16 @@ def extractDriversInfo():
             'session_key': 11234
         }
         response = asyncio.run(fetch.api_call('https://api.openf1.org/v1/drivers', params=params))
+
+        if (response.get("status_code") != 200):
+            raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to get team data: {str(response.get('error'))}")
+        # Deep copy pour ne pas muter l'objet en cache
+        drivers = copy.deepcopy(
+            response["data"]
+        )
   
         drivers_list = {}
-        for d in response:
+        for d in drivers:
             d.pop('meeting_key')
             d.pop('session_key')
             d.pop('country_code')

@@ -61,7 +61,7 @@ def getLastResults():
 
         
 @cached(cache=TTLCache(maxsize=1, ttl=3600))
-async def getNextGP():
+def getNextGP():
     try:
         races_ref = FirestoreClient().client.collection('races')
         now = datetime.now(timezone.utc)
@@ -69,8 +69,8 @@ async def getNextGP():
         # Prochain GP pas encore commencé
         next_snap =  (
             races_ref
-            .where("date_start", ">", now)
-            .order_by("date_start", direction=firestore.Query.ASCENDING)
+            .where("date_end", ">", now)
+            .order_by("date_end", direction=firestore.Query.ASCENDING)
             .limit(1)
             .get()
         )

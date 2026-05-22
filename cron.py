@@ -52,8 +52,8 @@ async def get_next_pending_meeting() -> dict | None:
 
     races = (
         FirestoreClient().client.collection("races")
-        .where("date_start", ">=", now)
-        .order_by("date_start", direction=firestore.Query.ASCENDING)
+        .where("date_end", ">=", now)
+        .order_by("date_end", direction=firestore.Query.ASCENDING)
         .get()
     )
 

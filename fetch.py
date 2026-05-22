@@ -18,16 +18,16 @@ async def api_call(url: str, params: dict = {}):
 
     if cache_key in api_cache:
         print(f"Cache hit for {url} and {json.dumps(params)}")
-        return api_cache[cache_key]
+        return {"status_code":200,"data":api_cache[cache_key], "cache_hit":True}
 
     print(f"Cache miss for {url} and {json.dumps(params)}")
 
     response = await p_api_call(url, params)
-    if isinstance(response, tuple) and response[1] != 200:
+    if (response and response.get("status_code") != 200):
         return response
 
-    api_cache[cache_key] = response
-    return response
+    api_cache[cache_key] = response["data"]
+    return {"status_code":200,"data":response["data"], "cache_hit":False}
 
 async def p_api_call(url: str, params: dict ):
     headers = {
@@ -39,14 +39,14 @@ async def p_api_call(url: str, params: dict ):
             async with session.get(url, headers=headers, params=params) as response:
                 response.raise_for_status()
                 data = await response.json()
-                return data
+                return {"data":data,"status_code":200}
             
     except aiohttp.ClientResponseError as e:
         print(f"Error fetching URL: {url} with {e.code}")
-        return {"error": e.message}, e.status
+        return {"error": e.message, "status_code": e.status}
     except Exception as e:
         print(f"Error fetching URL: {url} with {e}")
-        return {"error": str(e)}, 500    
+        return {"error": str(e), "status_code": 500}
         
 
 

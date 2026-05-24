@@ -16,10 +16,10 @@ def drivers_standing(year : int):
         response = asyncio.run(fetch.api_call(baseURL, params=params))
 
         if (response.get("status_code") != 200):
-            raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to get team data: {str(response.get('error'))}")
+            raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to get drivers standings: {str(response.get('error'))}")
         # Deep copy pour ne pas muter l'objet en cache
         simplifiedResponse = copy.deepcopy(
-            response["data"]['StandingsTable']['StandingsLists'][0]
+            response["data"]['MRData']['StandingsTable']['StandingsLists'][0]
         )
 
         #then rename keys to fit with Props in client

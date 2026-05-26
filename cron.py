@@ -153,7 +153,7 @@ async def rehydrate_scheduler():
         session_name = session.get("session_name", session_key)
 
         date_end = _parse_date(session["date_end"])
-        run_date = date_end + timedelta(minutes=15)
+        run_date = date_end + timedelta(minutes=30)
 
         # Session déjà terminée au moment du boot (redémarrage Railway en cours de weekend)
         if run_date < now:

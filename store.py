@@ -20,7 +20,7 @@ def storeRaces(year: int):
         response = asyncio.run(fetch.api_call('https://api.openf1.org/v1/meetings', params=params))
 
         if (response.get("status_code") != 200):
-            raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to get team data: {str(response.get('error'))}")
+            raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to storeRaces: {str(response.get('error'))}")
         
         response = response["data"]
         for race in response:

@@ -8,3 +8,6 @@ cachetools
 aiohttp
 requests
 apscheduler==3.10.4
+mcp[cli]
+httpx
+ollama

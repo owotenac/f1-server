@@ -102,6 +102,8 @@ async def fetch_session_results(session_id: str, session_key: int, meeting_key: 
             if not remaining:
                 logger.info(f"🏆 GP {meeting_key} terminé — passage au GP suivant")
                 await rehydrate_scheduler()
+                #then we update the drivers_standings
+                await storeDriversStanding(2026)
             return
 
         # storeSessionsResults a retourné None → résultats pas encore dispo

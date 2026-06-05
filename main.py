@@ -1,7 +1,7 @@
 from fastapi.concurrency import asynccontextmanager
 
 from races import getRaces
-from store import storeRaces, storeSessionsResults
+from store import storeRaces, storeSessionsResults, store_drivers_standing
 from sessions import getSessions 
 from session_result import get_session_result, getLastResults, getNextGP
 from drivers_standing import drivers_standing
@@ -54,6 +54,7 @@ app.add_api_route('/api/v1/constructors_standing', constructors_standing,  metho
 
 app.add_api_route('/api/v1/storeRaces', storeRaces, methods=["POST"])
 app.add_api_route('/api/v1/storeSessionsResults', storeSessionsResults, methods=["POST"])
+app.add_api_route('/api/v1/storeDriversStanding', store_drivers_standing, methods=["POST"])
 
 app.add_api_route('/api/v1/generate-briefing', generate_briefing, methods=["POST"])
 app.add_api_route('/api/v1/raceData', raceData, methods=["GET"])

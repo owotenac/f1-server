@@ -9,3 +9,11 @@ uvicorn main:app --port 5001 --reload
 
 ```
 
+MCP
+
+
+```bash
+uvicorn mcp:mcp --port 5001 --reload
+
+```
+

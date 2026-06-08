@@ -7,7 +7,7 @@ from apscheduler.triggers.date import DateTrigger
 from google.cloud import firestore
 
 import fetch
-from store import storeSessionsResults
+from store import storeSessionsResults, storeDriversStanding
 from firestore_client import FirestoreClient 
 
 
@@ -38,6 +38,16 @@ def _get_pending_sessions(meeting_key: int) -> list[dict]:
         .get()
     )
     return [{"id": d.id, **d.to_dict()} for d in docs]
+
+
+def _mark_session_failed(session_id: str) -> None:
+    """Marque une session en 'failed' dans Firestore."""
+    try:
+        doc_ref = FirestoreClient().client.collection("sessions").document(session_id)
+        doc_ref.update({"status": "failed"})
+        logger.info(f"❌ Session {session_id} marquée comme failed")
+    except Exception as e:
+        logger.error(f"Erreur en marquant la session {session_id} comme failed: {e}")
 
 
 # ---------------------------------------------------------------------------
@@ -106,11 +116,14 @@ async def fetch_session_results(session_id: str, session_key: int, meeting_key: 
                 await storeDriversStanding(2026)
             return
 
-        # storeSessionsResults a retourné None → résultats pas encore dispo
+    except Exception as e:
+        logger.error(f"💥 Erreur inattendue sur session {session_key} : {e}")
         if attempt >= 3:
             logger.warning(f"❌ Session {session_key} : 3 tentatives sans résultat → failed")
+            _mark_session_failed(session_id)
             return
 
+        #re run in 15 mins
         run_date = datetime.now(timezone.utc) + timedelta(minutes=15)
         logger.info(f"⏳ Session {session_key} pas encore dispo — retry à {run_date.strftime('%H:%M')} UTC")
 
@@ -121,11 +134,6 @@ async def fetch_session_results(session_id: str, session_key: int, meeting_key: 
             id=f"fetch_{session_key}_attempt_{attempt + 1}",
             replace_existing=True,
         )
-
-    except Exception as e:
-        logger.error(f"💥 Erreur inattendue sur session {session_key} : {e}")
-        if attempt >= 3:
-            _mark_session_failed(session_id)
 
 
 # ---------------------------------------------------------------------------
@@ -155,7 +163,7 @@ async def rehydrate_scheduler():
         session_name = session.get("session_name", session_key)
 
         date_end = _parse_date(session["date_end"])
-        run_date = date_end + timedelta(minutes=30)
+        run_date = date_end + timedelta(minutes=40)
 
         # Session déjà terminée au moment du boot (redémarrage Railway en cours de weekend)
         if run_date < now:

@@ -4,6 +4,7 @@ from requests import session
 import race_picture
 import fetch
 import asyncio
+from config import OPENF1_BASE_URL
 from firestore_client import FirestoreClient
 from fastapi import HTTPException
 from datetime import datetime, timezone
@@ -21,7 +22,7 @@ def storeRaces(year: int):
         params = {
             'year': year
         }
-        response = asyncio.run(fetch.api_call('https://api.openf1.org/v1/meetings', params=params))
+        response = asyncio.run(fetch.api_call(f'{OPENF1_BASE_URL}/v1/meetings', params=params))
 
         if (response.get("status_code") != 200):
             raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to storeRaces: {str(response.get('error'))}")
@@ -64,7 +65,7 @@ def storeSessions(meeting_key: int):
         params = {
             'meeting_key': meeting_key
         }
-        response = asyncio.run(fetch.api_call('https://api.openf1.org/v1/sessions', params=params))
+        response = asyncio.run(fetch.api_call(f'{OPENF1_BASE_URL}/v1/sessions', params=params))
 
         if (response.get("status_code") != 200):
             raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to get team data: {str(response.get('error'))}")
@@ -88,14 +89,14 @@ async def storeSessionsResults(meeting_key: int, session_key: int):
         }
         session_result = {}
 
-        response = await fetch.api_call('https://api.openf1.org/v1/session_result', params=params)
+        response = await fetch.api_call(f'{OPENF1_BASE_URL}/v1/session_result', params=params)
 
         if (response.get("status_code") != 200):
             raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to get session results: {str(response.get('error'))}")
         
         response = response["data"]
         #then we retrieve the driver info
-        drivers = await fetch.api_call('https://api.openf1.org/v1/drivers', params=params)
+        drivers = await fetch.api_call(f'{OPENF1_BASE_URL}/v1/drivers', params=params)
         if (drivers.get("status_code") != 200):
             raise HTTPException(status_code=drivers.get("status_code"), detail=f"Failed to get session results drivers: {str(drivers.get('error'))}")
         

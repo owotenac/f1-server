@@ -4,6 +4,7 @@ from http.client import HTTPException
 
 import drivers_standing
 import fetch
+from config import OPENF1_BASE_URL
 
 driversPictureInfo = {
   'NOR': {
@@ -257,7 +258,7 @@ def extractDriversInfo():
         params = {
             'session_key': 11234
         }
-        response = asyncio.run(fetch.api_call('https://api.openf1.org/v1/drivers', params=params))
+        response = asyncio.run(fetch.api_call(f'{OPENF1_BASE_URL}/v1/drivers', params=params))
 
         if (response.get("status_code") != 200):
             raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to get team data: {str(response.get('error'))}")

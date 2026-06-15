@@ -2,6 +2,7 @@ import asyncio
 from urllib.request import urlparse
 import requests
 import fetch
+from config import OPENF1_BASE_URL
 
 height = 400
 
@@ -42,7 +43,7 @@ def extractRacePictureURL(year: int):
     params = {
         'year': year
     }
-    response = asyncio.run(fetch.api_call('https://api.openf1.org/v1/meetings', params=params))
+    response = asyncio.run(fetch.api_call(f'{OPENF1_BASE_URL}/v1/meetings', params=params))
     if (response.get("status_code") != 200):
         raise HTTPException(status_code=response.get("status_code"), detail=f"Failed to get team data: {str(response.get('error'))}")
     

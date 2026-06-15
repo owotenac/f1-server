@@ -8,19 +8,27 @@ import json
 # Create a cache with max 100 items, 1 hour TTL (3600 seconds)
 api_cache = TTLCache(maxsize=100, ttl=3600)
 
-def get_cache_key(url, customParams):
-    """Generate a unique cache key from URL"""
-    return hashlib.md5(url.encode() + json.dumps(customParams).encode() ).hexdigest()
+def get_cache_key(url: str, customParams: dict | None) -> str:
+    """Generate a stable cache key from URL + params."""
+    normalized_params = json.dumps(
+        customParams or {},
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        default=str,
+    )
+    return hashlib.md5(f"{url}|{normalized_params}".encode("utf-8")).hexdigest()
 
-async def api_call(url: str, params: dict = {}):
+async def api_call(url: str, params: dict | None = None):
     """API call with caching support"""
+    params = params or {}
     cache_key = get_cache_key(url, params)
 
     if cache_key in api_cache:
-        print(f"Cache hit for {url} and {json.dumps(params)}")
+        print(f"Cache hit for {url} and {json.dumps(params, sort_keys=True)}")
         return {"status_code":200,"data":api_cache[cache_key], "cache_hit":True}
 
-    print(f"Cache miss for {url} and {json.dumps(params)}")
+    print(f"Cache miss for {url} and {json.dumps(params, sort_keys=True)}")
 
     response = await p_api_call(url, params)
     if (response and response.get("status_code") != 200):

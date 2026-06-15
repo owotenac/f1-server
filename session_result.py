@@ -23,7 +23,7 @@ def get_session_result(meeting_key: int, session_key: int):
     return session_results.to_dict()
 
 
-@cached(cache=TTLCache(maxsize=1, ttl=3600))
+@cached(cache=TTLCache(maxsize=1, ttl=300))
 def getLastResults():
     try:
         races_ref = FirestoreClient().client.collection('races')
@@ -60,7 +60,7 @@ def getLastResults():
         raise HTTPException(status_code=500, detail=f"Failed to get session result: {str(e)}")
 
         
-@cached(cache=TTLCache(maxsize=1, ttl=3600))
+@cached(cache=TTLCache(maxsize=1, ttl=300))
 def getNextGP():
     try:
         races_ref = FirestoreClient().client.collection('races')

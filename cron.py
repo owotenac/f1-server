@@ -7,7 +7,7 @@ from apscheduler.triggers.date import DateTrigger
 from google.cloud import firestore
 
 import fetch
-from store import storeSessionsResults, store_drivers_standing
+from store import storeSessionsResults, store_drivers_standing_async
 from firestore_client import FirestoreClient 
 
 
@@ -112,8 +112,9 @@ async def fetch_session_results(session_id: str, session_key: int, meeting_key: 
             if not remaining:
                 logger.info(f"🏆 GP {meeting_key} terminé — passage au GP suivant")
                 await rehydrate_scheduler()
-                #then we update the drivers_standings
-                await store_drivers_standing(2026)
+                # then we update the drivers standings
+                year = datetime.now(timezone.utc).year
+                await store_drivers_standing_async(year)
             return
 
     except Exception as e:

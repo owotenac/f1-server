@@ -36,6 +36,7 @@ racePictureURLs = {
 'Monte Carlo' : 'https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000000/content/dam/fom-website/2018-redesign-assets/Circuit%20maps%2016x9/Monaco_Circuit.png',
 'Madrid' : 'https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000000/common/f1/2026/track/2026trackMadriddetailed.png',
 'Yas Island' : 'https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000000/common/f1/2026/track/2026trackyasmarinacircuitdetailed.png',
+'Bahrain' : 'https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000000/content/dam/fom-website/2018-redesign-assets/Circuit%20maps%2016x9/Bahrain_Circuit.png'
 }
 
 

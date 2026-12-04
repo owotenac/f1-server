@@ -269,8 +269,26 @@ race_data = {
         "f1_url_slug": "azerbaijan",
         "picture_url": "https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000001/common/f1/2026/track/2026trackbakudetailed.png",
     },
-    "Marina Bay": {
+    "Kuala Lumpur": {
         "round": 16,
+        "jolpica_circuit_id": "sepang",
+        "country": "Malaysia",
+        "country_code": "MY",
+        "gp_name": "Malaysian Grand Prix",
+        "circuit_name": "Sepang International Circuit",
+        "circuit_length_km": 5.543,
+        "number_of_laps": 56,
+        "race_distance_km": 310.417,
+        "number_of_corners": 14,
+        "drs_zones": 2,
+        "first_grand_prix": 1999,
+        "fastest_lap": {"time": "1:34.080", "driver": "Sebastian Vettel", "year": 2017},
+        "is_sprint": False,
+        "f1_url_slug": "malaysia",
+        "picture_url": "https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000001/common/f1/2026/track/2026tracksepangdetailed.png",
+    },
+    "Marina Bay": {
+        "round": 17,
         "jolpica_circuit_id": "marina_bay",
         "country": "Singapore",
         "country_code": "SG",
@@ -288,7 +306,7 @@ race_data = {
         "picture_url": "https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000001/common/f1/2026/track/2026trackmarinabaydetailed.png",
     },
     "Austin": {
-        "round": 17,
+        "round": 18,
         "jolpica_circuit_id": "americas",
         "country": "United States",
         "country_code": "US",
@@ -306,7 +324,7 @@ race_data = {
         "picture_url": "https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000001/common/f1/2026/track/2026trackcotadetailed.png",
     },
     "Mexico City": {
-        "round": 18,
+        "round": 19,
         "jolpica_circuit_id": "rodriguez",
         "country": "Mexico",
         "country_code": "MX",
@@ -324,7 +342,7 @@ race_data = {
         "picture_url": "https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000001/common/f1/2026/track/2026trackmexicocitydetailed.png",
     },
     "São Paulo": {
-        "round": 19,
+        "round": 20,
         "jolpica_circuit_id": "interlagos",
         "country": "Brazil",
         "country_code": "BR",
@@ -342,7 +360,7 @@ race_data = {
         "picture_url": "https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000001/common/f1/2026/track/2026trackinterlagosdetailed.png",
     },
     "Las Vegas": {
-        "round": 20,
+        "round": 21,
         "jolpica_circuit_id": "vegas",
         "country": "United States",
         "country_code": "US",
@@ -360,7 +378,7 @@ race_data = {
         "picture_url": "https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000001/common/f1/2026/track/2026tracklasvegas detailed.png",
     },
     "Lusail": {
-        "round": 21,
+        "round": 22,
         "jolpica_circuit_id": "losail",
         "country": "Qatar",
         "country_code": "QA",
@@ -378,7 +396,7 @@ race_data = {
         "picture_url": "https://media.formula1.com/image/upload/c_fit,h_400/q_auto/v1740000001/common/f1/2026/track/2026tracklusaildetailed.png",
     },
     "Yas Marina": {
-        "round": 22,
+        "round": 23,
         "jolpica_circuit_id": "yas_marina",
         "country": "Abu Dhabi",
         "country_code": "AE",
